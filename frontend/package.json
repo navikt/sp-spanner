@@ -13,6 +13,7 @@
         "serve": "vite preview",
         "test": "vitest run",
         "test-watch": "vitest watch",
+        "tsc": "tsc",
         "lint": "oxlint --report-unused-disable-directives",
         "lint:fix": "oxlint --fix",
         "format": "oxfmt",
