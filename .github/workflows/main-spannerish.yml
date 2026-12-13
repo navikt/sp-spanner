@@ -72,6 +72,18 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.READER_TOKEN }}
         working-directory: frontend
 
+      - name: pnpm run lint
+        run: pnpm run lint
+        working-directory: frontend
+
+      - name: pnpm run format:check
+        run: pnpm run format:check
+        working-directory: frontend
+
+      - name: pnpm run tsc
+        run: pnpm run tsc
+        working-directory: frontend
+
       - name: pnpm run test
         run: pnpm run test
         working-directory: frontend
