@@ -7,7 +7,7 @@ logstash-logback-encoder = "9.0"
 mock-oauth2-server = "7.0.2"
 mockk = "1.14.13"
 sykepengerGradlePlugins = "20261213.0949"
-tbd-libs = "20261210.0930"
+tbd-libs = "20261213.0952"
 
 [libraries]
 jjwt-api = { module = "io.jsonwebtoken:jjwt-api", version.ref = "jjwt" }
