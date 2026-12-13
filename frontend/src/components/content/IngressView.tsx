@@ -1,20 +1,28 @@
-import React from 'react'
-import { ContentCategory } from './ContentCategory'
-import { ContentView } from '../../state/state'
-import {FokastetVedtaksperiodeDto, PersonDto, VedtakDto} from '../../state/dto'
-import { personSporingUrl, tilstandsmaskinSporingUrl } from '../tree/links'
+import React from 'react';
 
-const _IngressView = (url: string) => <div><a href={url} target="_blank" rel="noreferrer">Sporing</a> 🔎</div>
+import { FokastetVedtaksperiodeDto, PersonDto, VedtakDto } from '../../state/dto';
+import { ContentView } from '../../state/state';
+import { personSporingUrl, tilstandsmaskinSporingUrl } from '../tree/links';
+import { ContentCategory } from './ContentCategory';
+
+const _IngressView = (url: string) => (
+    <div>
+        <a href={url} target="_blank" rel="noreferrer">
+            Sporing
+        </a>{' '}
+        🔎
+    </div>
+);
 
 const Vedtaksperiode = ({ vedtaksperiode }: { vedtaksperiode: VedtakDto }) =>
-    _IngressView(tilstandsmaskinSporingUrl(vedtaksperiode.id))
+    _IngressView(tilstandsmaskinSporingUrl(vedtaksperiode.id));
 
 const ForkastetVedtaksperiode = ({ vedtaksperiode }: { vedtaksperiode: FokastetVedtaksperiodeDto }) =>
-    _IngressView(tilstandsmaskinSporingUrl(vedtaksperiode.id))
+    _IngressView(tilstandsmaskinSporingUrl(vedtaksperiode.id));
 
-const Person = ({ person }: { person: PersonDto }) => _IngressView(personSporingUrl(person.fødselsnummer))
+const Person = ({ person }: { person: PersonDto }) => _IngressView(personSporingUrl(person.fødselsnummer));
 
-export const IngressView = ({ person, valgteTing }: { person: PersonDto, valgteTing: string[] }) => {
+export const IngressView = ({ person, valgteTing }: { person: PersonDto; valgteTing: string[] }) => {
     return (
         <ContentCategory
             displayName={ContentView.Ingress}
@@ -24,6 +32,5 @@ export const IngressView = ({ person, valgteTing }: { person: PersonDto, valgteT
             Vedtaksperiode={Vedtaksperiode}
             ForkastetVedtaksperiode={ForkastetVedtaksperiode}
         />
-    )
-}
-
+    );
+};

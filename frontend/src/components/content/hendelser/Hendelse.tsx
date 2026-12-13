@@ -1,53 +1,56 @@
-import React from 'react'
-import { useAtom } from 'jotai'
-import { expandedHendelserState, åpneHendelseDokumentState } from '../../../state/state'
-import classNames from 'classnames'
-import styles from './Hendelse.module.css'
-import { FileJsonIcon, FilesIcon } from '@navikt/aksel-icons'
-import { Aktivitet } from './Aktivitet'
-import commonStyles from '../../Common.module.css'
-import { Hendelsekontekst } from '../../../state/model'
-import { writeToClipboard } from '../../../utils'
-import { somNorskDato, somNorskKlokkeslett } from '../../i18n'
+import classNames from 'classnames';
+import { useAtom } from 'jotai';
+import React from 'react';
+
+import { FileJsonIcon, FilesIcon } from '@navikt/aksel-icons';
+
+import { Hendelsekontekst } from '../../../state/model';
+import { expandedHendelserState, åpneHendelseDokumentState } from '../../../state/state';
+import { writeToClipboard } from '../../../utils';
+import { somNorskDato, somNorskKlokkeslett } from '../../i18n';
+import { Aktivitet } from './Aktivitet';
+
+import commonStyles from '../../Common.module.css';
+import styles from './Hendelse.module.css';
 
 export const Hendelse = ({ kontekst }: { kontekst: Hendelsekontekst }) => {
-    const aktiviteter = kontekst.aktiviteter
-    let meldingsReferanseId = ''
+    const aktiviteter = kontekst.aktiviteter;
+    let meldingsReferanseId = '';
     if (kontekst.kontekstMap.meldingsreferanseId != undefined) {
-        meldingsReferanseId = kontekst.kontekstMap.meldingsreferanseId
+        meldingsReferanseId = kontekst.kontekstMap.meldingsreferanseId;
     } else {
-        throw Error(`kontekst = ${kontekst} har ikke meldingsreferanseId`)
+        throw Error(`kontekst = ${kontekst} har ikke meldingsreferanseId`);
     }
-    const copyMeldingRefId = () => writeToClipboard(meldingsReferanseId)
+    const copyMeldingRefId = () => writeToClipboard(meldingsReferanseId);
 
-    const [expandedHendelser, setExpandedHendelser] = useAtom(expandedHendelserState)
-    const isExpanded = expandedHendelser.includes(kontekst.id)
+    const [expandedHendelser, setExpandedHendelser] = useAtom(expandedHendelserState);
+    const isExpanded = expandedHendelser.includes(kontekst.id);
     const toggleSelected = () => {
         if (isExpanded) {
-            setExpandedHendelser(expandedHendelser.filter((it: number) => it !== kontekst.id))
+            setExpandedHendelser(expandedHendelser.filter((it: number) => it !== kontekst.id));
         } else {
-            setExpandedHendelser([...expandedHendelser, kontekst.id])
+            setExpandedHendelser([...expandedHendelser, kontekst.id]);
         }
-    }
+    };
 
-    const [åpneHendelser, setÅpneHendelser] = useAtom(åpneHendelseDokumentState)
+    const [åpneHendelser, setÅpneHendelser] = useAtom(åpneHendelseDokumentState);
     const åpneHendelse = React.useMemo(
         () => () => {
-            const ikkeLagretISpleis = ['Utbetalingshistorikk', 'Påminnelse']
+            const ikkeLagretISpleis = ['Utbetalingshistorikk', 'Påminnelse'];
             if (ikkeLagretISpleis.includes(kontekst.kontekstType)) {
-                alert(`Hendelser av type ${kontekst.kontekstType} er ikke lagret i Spleis.\n\n\n:(`)
-                return
+                alert(`Hendelser av type ${kontekst.kontekstType} er ikke lagret i Spleis.\n\n\n:(`);
+                return;
             }
-            const nyåpneHendelser = [...åpneHendelser, kontekst]
-            const unique = nyåpneHendelser.filter((v, i, a) => a.indexOf(v) === i)
-            setÅpneHendelser(() => unique)
+            const nyåpneHendelser = [...åpneHendelser, kontekst];
+            const unique = nyåpneHendelser.filter((v, i, a) => a.indexOf(v) === i);
+            setÅpneHendelser(() => unique);
         },
-        [åpneHendelser, setÅpneHendelser, kontekst]
-    )
+        [åpneHendelser, setÅpneHendelser, kontekst],
+    );
 
-    const isError = aktiviteter.find((it) => it.nivå == 'FUNKSJONELL_FEIL')
+    const isError = aktiviteter.find((it) => it.nivå == 'FUNKSJONELL_FEIL');
 
-    const isWarning = aktiviteter.find((it) => it.nivå == 'VARSEL')
+    const isWarning = aktiviteter.find((it) => it.nivå == 'VARSEL');
 
     return (
         <>
@@ -55,7 +58,7 @@ export const Hendelse = ({ kontekst }: { kontekst: Hendelsekontekst }) => {
                 className={classNames(
                     styles.Hendelselinje,
                     isWarning && commonStyles.Warning,
-                    isError && commonStyles.Error
+                    isError && commonStyles.Error,
                 )}
             >
                 <div className={classNames(styles.DatoText, styles.SkriftMedNestenLikBredde)}>
@@ -91,6 +94,5 @@ export const Hendelse = ({ kontekst }: { kontekst: Hendelsekontekst }) => {
                 </div>
             )}
         </>
-    )
-}
-
+    );
+};

@@ -1,11 +1,11 @@
-import { vi } from 'vitest'
+import { vi } from 'vitest';
 
 // Mock environment
 vi.mock('./src/external/environment', () => ({
     Environment: {
         isDevelopment: true,
     },
-}))
+}));
 
 // Mock react-router-dom
 vi.mock('react-router-dom', () => ({
@@ -20,5 +20,4 @@ vi.mock('react-router-dom', () => ({
     Link: ({ children, to }: any) => children,
     Navigate: () => null,
     Outlet: () => null,
-}))
-
+}));

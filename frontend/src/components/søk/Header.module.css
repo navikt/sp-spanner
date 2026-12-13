@@ -3,7 +3,7 @@
 }
 
 .User {
-    color: var(--ax-text-neutral)
+    color: var(--ax-text-neutral);
 }
 
 .Lenke {
@@ -17,5 +17,3 @@
     background-position: center;
     background-repeat: no-repeat;
 }
-
-

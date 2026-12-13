@@ -1,29 +1,39 @@
-import styles from "./PersonTree.module.css";
-import SelectableTreeNode from "./SelectableTreeNode";
-import React from "react";
-import {ExpandToggle} from "./ExpandToggle";
-import {ArbeidsgiverSummary} from "./ArbeidsgiverSummary";
-import {Vedtaksperioder} from "./Vedtaksperioder";
-import {Utbetalinger} from "./Utbetalinger";
-import {ArbeidsgiverDto} from "../../state/dto";
+import React from 'react';
+
+import { ArbeidsgiverDto } from '../../state/dto';
+import { ArbeidsgiverSummary } from './ArbeidsgiverSummary';
+import { ExpandToggle } from './ExpandToggle';
+import SelectableTreeNode from './SelectableTreeNode';
+import { Utbetalinger } from './Utbetalinger';
+import { Vedtaksperioder } from './Vedtaksperioder';
+
+import styles from './PersonTree.module.css';
 
 interface ArbeidsgiverNodeProps {
-    arbeidsgiver: ArbeidsgiverDto,
-    valgteTing: string[],
-    toggleValgtTing: (e: React.MouseEvent, ting: string) => void
-    toggleUtvidet: () => void
-    erUtvidet: boolean
-    visForkastede: boolean
-    visBehandlinger: boolean
+    arbeidsgiver: ArbeidsgiverDto;
+    valgteTing: string[];
+    toggleValgtTing: (e: React.MouseEvent, ting: string) => void;
+    toggleUtvidet: () => void;
+    erUtvidet: boolean;
+    visForkastede: boolean;
+    visBehandlinger: boolean;
 }
 
-export const ArbeidsgiverNode = ({ arbeidsgiver, erUtvidet, toggleUtvidet, visForkastede, visBehandlinger, valgteTing, toggleValgtTing } : ArbeidsgiverNodeProps) => {
+export const ArbeidsgiverNode = ({
+    arbeidsgiver,
+    erUtvidet,
+    toggleUtvidet,
+    visForkastede,
+    visBehandlinger,
+    valgteTing,
+    toggleValgtTing,
+}: ArbeidsgiverNodeProps) => {
     return (
         <>
             <div className={styles.ArbeidsgiverNode}>
-                <ExpandToggle isExpanded={erUtvidet} onClick={toggleUtvidet}/>
+                <ExpandToggle isExpanded={erUtvidet} onClick={toggleUtvidet} />
                 <SelectableTreeNode indent={0} valgteTing={valgteTing} ting={arbeidsgiver.id} vedValg={toggleValgtTing}>
-                    <ArbeidsgiverSummary arbeidsgiver={arbeidsgiver}/>
+                    <ArbeidsgiverSummary arbeidsgiver={arbeidsgiver} />
                 </SelectableTreeNode>
             </div>
             {erUtvidet && (
@@ -43,6 +53,5 @@ export const ArbeidsgiverNode = ({ arbeidsgiver, erUtvidet, toggleUtvidet, visFo
                 </>
             )}
         </>
-    )
-}
-
+    );
+};

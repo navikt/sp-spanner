@@ -1,12 +1,19 @@
-import React from "react";
-import {PersonDto, VedtakDto} from "../../state/dto";
-import styles from "./PersonTree.module.css";
+import React from 'react';
 
-export default function KopierVedtaksperiodePåminnelseJson({ person, yrkesaktivitetstype, organisasjonsnummer, vedtak } : {
-    person: PersonDto,
-    yrkesaktivitetstype: string,
-    organisasjonsnummer: string,
-    vedtak: VedtakDto
+import { PersonDto, VedtakDto } from '../../state/dto';
+
+import styles from './PersonTree.module.css';
+
+export default function KopierVedtaksperiodePåminnelseJson({
+    person,
+    yrkesaktivitetstype,
+    organisasjonsnummer,
+    vedtak,
+}: {
+    person: PersonDto;
+    yrkesaktivitetstype: string;
+    organisasjonsnummer: string;
+    vedtak: VedtakDto;
 }) {
     const håndterTrykk = () => {
         void navigator.clipboard.writeText(`{ 
@@ -27,11 +34,19 @@ export default function KopierVedtaksperiodePåminnelseJson({ person, yrkesaktiv
         "!forkastOverlappendeSykmeldingsperioderAndreArbeidsgivere",
         "!nullstillEgenmeldingsdager"
     ]
-}`)
-
-    }
-    return <button title="Putt vedtaksperiodepåminnelse på clipboardet" type="button" className={styles.PåminnelseKnapp} onClick={(e) => {
-        e.stopPropagation()
-        håndterTrykk()
-    }}>⏰</button>
+}`);
+    };
+    return (
+        <button
+            title="Putt vedtaksperiodepåminnelse på clipboardet"
+            type="button"
+            className={styles.PåminnelseKnapp}
+            onClick={(e) => {
+                e.stopPropagation();
+                håndterTrykk();
+            }}
+        >
+            ⏰
+        </button>
+    );
 }

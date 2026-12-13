@@ -5,18 +5,18 @@ import {
     Gjeldende,
     PersonDto,
     UtbetalingDto,
-    VedtakDto
-} from './dto'
+    VedtakDto,
+} from './dto';
 
-let next_id = 42
+let next_id = 42;
 
-const new_id = () => `${next_id++}`
+const new_id = () => `${next_id++}`;
 
 export const createTestPerson = (
     aktørId: string = new_id(),
     fødselsnummer: string = '42123245125',
     opprettet = '2021-01-01',
-    arbeidsgivere: ArbeidsgiverDto[] = [createTestArbeidsgiver(), createTestArbeidsgiver('554321')]
+    arbeidsgivere: ArbeidsgiverDto[] = [createTestArbeidsgiver(), createTestArbeidsgiver('554321')],
 ): PersonDto => ({
     aktørId,
     fødselsnummer,
@@ -27,8 +27,8 @@ export const createTestPerson = (
         kontekster: [],
     },
     infotrygdhistorikk: [],
-    vilkårsgrunnlagHistorikk: []
-})
+    vilkårsgrunnlagHistorikk: [],
+});
 
 export const createTestArbeidsgiver = (
     organisasjonsnummer: string = '12345',
@@ -39,31 +39,33 @@ export const createTestArbeidsgiver = (
     id: string = new_id(),
     gjeldende: Gjeldende = {
         dagerUtenNavAnsvar: {
-            dager: [{
-                fom: "2021-01-01",
-                tom: "2021-01-16"
-            }]
-        }
-    }
+            dager: [
+                {
+                    fom: '2021-01-01',
+                    tom: '2021-01-16',
+                },
+            ],
+        },
+    },
 ): ArbeidsgiverDto => ({
     id,
     yrkesaktivitetstype: yrkesaktivitetstype,
     organisasjonsnummer,
     vedtaksperioder,
-    forkastede: forkastedeVedtaksperioder.map((it): FokastelseDto => ({årsak: 'Ikke støttet', vedtaksperiode: it})),
+    forkastede: forkastedeVedtaksperioder.map((it): FokastelseDto => ({ årsak: 'Ikke støttet', vedtaksperiode: it })),
     utbetalinger,
-    gjeldende
-})
+    gjeldende,
+});
 
 export const createTestVedtaksperiode = (
     fom: string = '2021-01-01',
     tom: string = '2021-02-03',
-    id: string = new_id()
+    id: string = new_id(),
 ): VedtakDto => ({
     fom,
     tom,
     id,
     tilstand: 'START',
     behandlinger: [],
-    gjeldende: {dagerUtenNavAnsvar: { dager: [{fom: '2021-01-01', tom: '2021-01-16'}] }}
-})
+    gjeldende: { dagerUtenNavAnsvar: { dager: [{ fom: '2021-01-01', tom: '2021-01-16' }] } },
+});

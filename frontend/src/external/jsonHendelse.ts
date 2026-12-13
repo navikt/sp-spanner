@@ -627,4 +627,4 @@ export const jsonHendelse = {
     '@event_name': 'ny_søknad',
     '@id': 'a1e20539-b20d-4998-919b-52c44facc5a0',
     '@opprettet': '2021-04-29T09:03:44.222248',
-}
+};

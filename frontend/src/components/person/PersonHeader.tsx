@@ -1,12 +1,15 @@
-import React from 'react'
-import { parseISO } from 'date-fns/parseISO'
-import styles from './PersonHeader.module.css'
-import {usePerson} from '../../state/contexts'
-import {speilUrl} from '../tree/links'
-import {Box, Search} from "@navikt/ds-react";
+import { parseISO } from 'date-fns/parseISO';
+import React from 'react';
+
+import { Box, Search } from '@navikt/ds-react';
+
+import { usePerson } from '../../state/contexts';
+import { speilUrl } from '../tree/links';
+
+import styles from './PersonHeader.module.css';
 
 export const PersonHeader = ({ toggleValgtTing }: { toggleValgtTing: (e: boolean, ting: string) => void }) => {
-    const person = usePerson()
+    const person = usePerson();
     return (
         <Box background="default" borderRadius="12">
             <dl className={styles.Ingress}>
@@ -36,27 +39,28 @@ export const PersonHeader = ({ toggleValgtTing }: { toggleValgtTing: (e: boolean
                 </dd>
             </dl>
         </Box>
-    )
-}
-
-
+    );
+};
 
 const VedtaksperiodeSøk = ({ toggleValgtTing }: { toggleValgtTing: (e: boolean, ting: string) => void }) => {
-    return <form onSubmit={(e) => {
-                e.preventDefault()
-            }}>
-                <Search
-                    id="vedtaksperiode-search"
-                    label="Vedtaksperiodesøk"
-                    size="small"
-                    //value={søketekst}
-                    variant="simple"
-                    placeholder="<vedtaksperiodeID>"
-                    onChange={(verdi) => {
-                        toggleValgtTing(true, verdi)
-                    }}
-                    data-testid="vedtaksperiodeIdfelt"
-                />
-            </form>
-}
-
+    return (
+        <form
+            onSubmit={(e) => {
+                e.preventDefault();
+            }}
+        >
+            <Search
+                id="vedtaksperiode-search"
+                label="Vedtaksperiodesøk"
+                size="small"
+                //value={søketekst}
+                variant="simple"
+                placeholder="<vedtaksperiodeID>"
+                onChange={(verdi) => {
+                    toggleValgtTing(true, verdi);
+                }}
+                data-testid="vedtaksperiodeIdfelt"
+            />
+        </form>
+    );
+};

@@ -1,5 +1,5 @@
 .tidslinje {
-    margin-top: 20px
+    margin-top: 20px;
 }
 
 .tidslijerad {
@@ -53,7 +53,6 @@
     background-color: var(--ax-bg-warning-moderate-hover);
 }
 
-
 .normalTilstandDark {
     background-color: var(--ax-bg-accent-strong-pressed);
 }
@@ -76,29 +75,25 @@
 }
 
 .godkjenningDark {
-    background-color: #c88d47
+    background-color: #c88d47;
 }
 .godkjenningDark:hover {
-    background-color: #bd8a32
+    background-color: #bd8a32;
 }
-
-
-
 
 .arbeidsgiverperiode {
     background-color: var(--ax-bg-brand-magenta-moderate-pressed);
 }
 .arbeidsgiverperiode:hover {
-    background-color: var(--ax-bg-brand-magenta-moderate-hover)
+    background-color: var(--ax-bg-brand-magenta-moderate-hover);
 }
 
 .arbeidsgiverperiodeDark {
     background-color: var(--ax-bg-brand-magenta-strong);
 }
 .arbeidsgiverperiodeDark:hover {
-    background-color: var(--ax-bg-brand-magenta-strong-hover)
+    background-color: var(--ax-bg-brand-magenta-strong-hover);
 }
-
 
 .aktiv {
     border-color: var(--ax-border-danger) !important;
@@ -133,4 +128,3 @@
     outline: none;
     cursor: pointer;
 }
-

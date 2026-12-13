@@ -1,4 +1,4 @@
-import { PersonDto } from '../state/dto'
+import { PersonDto } from '../state/dto';
 
 export const jsonPerson2: PersonDto = {
     aktørId: '2936740315660',
@@ -25021,40 +25021,42 @@ export const jsonPerson2: PersonDto = {
                             dager: [
                                 {
                                     fom: '2021-06-01',
-                                    tom: '2020-06-14'
-                                }
-                            ]
-                        }
+                                    tom: '2020-06-14',
+                                },
+                            ],
+                        },
                     },
                     behandlinger: [
                         {
-                            "id": "4hfdd054-d056-483c-9f70-ec438a1df8af",
-                            "tilstand": "AVSLUTTET_UTEN_VEDTAK",
-                            "kilde": {
-                                "avsender": "SYKMELDT",
-                                "innsendt": "2018-02-01T14:09:38.279566613",
-                                "meldingsreferanseId": "dacga11d-514c-4b12-b1dc-227657929eab",
-                                "registrert": "2018-02-01T14:09:38.279566613"
+                            id: '4hfdd054-d056-483c-9f70-ec438a1df8af',
+                            tilstand: 'AVSLUTTET_UTEN_VEDTAK',
+                            kilde: {
+                                avsender: 'SYKMELDT',
+                                innsendt: '2018-02-01T14:09:38.279566613',
+                                meldingsreferanseId: 'dacga11d-514c-4b12-b1dc-227657929eab',
+                                registrert: '2018-02-01T14:09:38.279566613',
                             },
-                            "endringer": [
+                            endringer: [
                                 {
-                                    "id": "8a3afdee-34da-4c63-98b8-ce85d7edaf89",
-                                    "tidsstempel": "2022-11-01T13:26:58.430636257",
-                                    "dokumentsporing": {
-                                        "dokumentId": "cafafdee-64da-4c63-98b8-ce85d7edaf89",
-                                        "dokumenttype": "Saksbehandler"
+                                    id: '8a3afdee-34da-4c63-98b8-ce85d7edaf89',
+                                    tidsstempel: '2022-11-01T13:26:58.430636257',
+                                    dokumentsporing: {
+                                        dokumentId: 'cafafdee-64da-4c63-98b8-ce85d7edaf89',
+                                        dokumenttype: 'Saksbehandler',
                                     },
-                                    "sykdomstidslinje": {
-                                        "dager": [{
-                                            "type": "SYKEDAG",
-                                            "fom": "2021-06-01",
-                                            "tom": "2021-06-14",
-                                            "dato": null
-                                        }]
-                                    }
-                                }
-                            ]
-                        }
+                                    sykdomstidslinje: {
+                                        dager: [
+                                            {
+                                                type: 'SYKEDAG',
+                                                fom: '2021-06-01',
+                                                tom: '2021-06-14',
+                                                dato: null,
+                                            },
+                                        ],
+                                    },
+                                },
+                            ],
+                        },
                     ],
                     sykmeldingFom: '2021-06-01',
                     sykmeldingTom: '2021-06-14',
@@ -25115,62 +25117,66 @@ export const jsonPerson2: PersonDto = {
                             dager: [
                                 {
                                     fom: '2021-07-13',
-                                    tom: '2021-07-28'
-                                }
-                            ]
-                        }
+                                    tom: '2021-07-28',
+                                },
+                            ],
+                        },
                     },
-                    "behandlinger": [
+                    behandlinger: [
                         {
-                            "id": "4hfdd054-d056-483c-9f70-ec438a1df8af",
-                            "tilstand": "UBEREGNET",
-                            "kilde": {
-                                "avsender": "SYKMELDT",
-                                "innsendt": "2018-02-01T14:09:38.279566613",
-                                "meldingsreferanseId": "dacga11d-514c-4b12-b1dc-227657929eab",
-                                "registrert": "2018-02-01T14:09:38.279566613"
+                            id: '4hfdd054-d056-483c-9f70-ec438a1df8af',
+                            tilstand: 'UBEREGNET',
+                            kilde: {
+                                avsender: 'SYKMELDT',
+                                innsendt: '2018-02-01T14:09:38.279566613',
+                                meldingsreferanseId: 'dacga11d-514c-4b12-b1dc-227657929eab',
+                                registrert: '2018-02-01T14:09:38.279566613',
                             },
-                            "endringer": [
+                            endringer: [
                                 {
-                                    "id": "8a3afdee-34da-4c63-98b8-ce85d7edaf89",
-                                    "tidsstempel": "2022-11-01T13:26:58.430636257",
-                                    "dokumentsporing": {
-                                        "dokumentId": "bagafdee-64da-4c63-98b8-ce85d7edaf89",
-                                        "dokumenttype": "Saksbehandler"
+                                    id: '8a3afdee-34da-4c63-98b8-ce85d7edaf89',
+                                    tidsstempel: '2022-11-01T13:26:58.430636257',
+                                    dokumentsporing: {
+                                        dokumentId: 'bagafdee-64da-4c63-98b8-ce85d7edaf89',
+                                        dokumenttype: 'Saksbehandler',
                                     },
-                                    "sykdomstidslinje": {
-                                        "dager": [{
-                                            "type": "SYKEDAG",
-                                            "fom": "2021-07-13",
-                                            "tom": "2021-08-02",
-                                            "dato": null
-                                        }]
-                                    }
+                                    sykdomstidslinje: {
+                                        dager: [
+                                            {
+                                                type: 'SYKEDAG',
+                                                fom: '2021-07-13',
+                                                tom: '2021-08-02',
+                                                dato: null,
+                                            },
+                                        ],
+                                    },
                                 },
                                 {
-                                    "id": "8aeafdee-34da-4c63-98b8-ce85d7edaf89",
-                                    "tidsstempel": "2022-11-01T13:26:58.430636257",
-                                    "dokumentsporing": {
-                                        "dokumentId": "bagafdee-64da-4c63-98b8-ce85d7edaf89",
-                                        "dokumenttype": "Saksbehandler"
+                                    id: '8aeafdee-34da-4c63-98b8-ce85d7edaf89',
+                                    tidsstempel: '2022-11-01T13:26:58.430636257',
+                                    dokumentsporing: {
+                                        dokumentId: 'bagafdee-64da-4c63-98b8-ce85d7edaf89',
+                                        dokumenttype: 'Saksbehandler',
                                     },
-                                    "sykdomstidslinje": {
-                                        "dager": [{
-                                            "type": "ARBEIDSGIVERDAG",
-                                            "fom": "2021-07-13",
-                                            "tom": "2021-07-16",
-                                            "dato": null
-                                        },
+                                    sykdomstidslinje: {
+                                        dager: [
                                             {
-                                                "type": "SYKEDAG",
-                                                "fom": "2021-07-20",
-                                                "tom": "2021-07-25",
-                                                "dato": null
-                                            }]
-                                    }
-                                }
-                            ]
-                        }
+                                                type: 'ARBEIDSGIVERDAG',
+                                                fom: '2021-07-13',
+                                                tom: '2021-07-16',
+                                                dato: null,
+                                            },
+                                            {
+                                                type: 'SYKEDAG',
+                                                fom: '2021-07-20',
+                                                tom: '2021-07-25',
+                                                dato: null,
+                                            },
+                                        ],
+                                    },
+                                },
+                            ],
+                        },
                     ],
                     sykmeldingFom: '2021-07-13',
                     sykmeldingTom: '2021-08-02',
@@ -26291,4 +26297,4 @@ export const jsonPerson2: PersonDto = {
     ],
     vilkårsgrunnlagHistorikk: [],
     skjemaVersjon: 115,
-}
+};

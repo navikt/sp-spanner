@@ -1,10 +1,12 @@
-import React from 'react'
-import { Backend, BackendContext } from './external/backend'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { App } from './components/App'
-import { PersonDto } from './state/dto'
-import testingLibrary from '@testing-library/react'
-import { testBackend } from './external/testBackend'
+import React from 'react';
+
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import testingLibrary from '@testing-library/react';
+
+import { App } from './components/App';
+import { Backend, BackendContext } from './external/backend';
+import { testBackend } from './external/testBackend';
+import { PersonDto } from './state/dto';
 
 const queryClient = new QueryClient({
     defaultOptions: {
@@ -13,11 +15,11 @@ const queryClient = new QueryClient({
             retry: false,
         },
     },
-})
+});
 
 type TestAppProps = {
-    backend: Backend
-}
+    backend: Backend;
+};
 
 export const TestApp = (props: TestAppProps) => (
     <React.StrictMode>
@@ -27,9 +29,9 @@ export const TestApp = (props: TestAppProps) => (
             </QueryClientProvider>
         </BackendContext.Provider>
     </React.StrictMode>
-)
+);
 
 export const testApp = (testPersoner: PersonDto[] = [], errorPersoner: Record<string, Error> = {}) => {
-    let backend = testBackend(testPersoner, errorPersoner)
-    return testingLibrary.render(<TestApp backend={backend} />)
-}
+    let backend = testBackend(testPersoner, errorPersoner);
+    return testingLibrary.render(<TestApp backend={backend} />);
+};

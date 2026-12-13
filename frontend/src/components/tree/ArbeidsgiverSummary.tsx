@@ -1,11 +1,13 @@
-import styles from "./PersonTree.module.css";
-import React from "react";
-import {ArbeidsgiverDto} from "../../state/dto";
+import React from 'react';
+
+import { ArbeidsgiverDto } from '../../state/dto';
+
+import styles from './PersonTree.module.css';
 
 export const ArbeidsgiverSummary = ({ arbeidsgiver }: { arbeidsgiver: ArbeidsgiverDto }) => {
-    const antallVedtaksperioder = arbeidsgiver.vedtaksperioder.length
-    const antallForkastedeVedtaksperioder = arbeidsgiver.forkastede.length
-    const antallUtbetalinger = arbeidsgiver.utbetalinger.length
+    const antallVedtaksperioder = arbeidsgiver.vedtaksperioder.length;
+    const antallForkastedeVedtaksperioder = arbeidsgiver.forkastede.length;
+    const antallUtbetalinger = arbeidsgiver.utbetalinger.length;
 
     return (
         <div className={styles.ArbeidsgiverSummary}>
@@ -16,5 +18,5 @@ export const ArbeidsgiverSummary = ({ arbeidsgiver }: { arbeidsgiver: Arbeidsgiv
                 &nbsp;|&nbsp;<span className={styles.antallUtbetalinger}>{antallUtbetalinger}</span>
             </span>
         </div>
-    )
-}
+    );
+};
