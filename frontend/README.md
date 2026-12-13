@@ -7,7 +7,7 @@ Viser Spleis-JSON på en mer oversiktlig måte
 ## Lokal kjøring og utvikling
 
 1. installer pnpm `brew install pnpm`
-2. Når man oppdaterer pakker bruk `pnpm install`
+2. Når man oppdaterer pakker bruk `pnpm install`. Pre-commit-hooken installerer du med `pnpm run install-precommit-hooks`
 3. Se til at du bruker node-versjonen som er satt i package.json under engines
 4. Kjør `pnpm start`for å starte appen lokalt
 
