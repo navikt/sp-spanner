@@ -1,4 +1,4 @@
-name: main - spanner - Bygg, test og deploy
+name: main - sp-spanner - Bygg, test og deploy
 
 # Avviker fra sykepenger-standarden ved at bygg, test og image ikke bruker de gjenbrukbare workflowene:
 # frontenden må bygges med pnpm først, og det skjer i samme jobb som Gradle-bygget.
@@ -24,7 +24,7 @@ on:
       # Spesielt for denne tjenesten ellers
       - '!.github/workflows/pr.yml'
       - '!.github/workflows/main-spannerish.yml'
-      - '!filbackend/**'
+      - '!spannerish/**'
   schedule:
     - cron: '0 4 * * 3'
       timezone: 'Europe/Oslo'
@@ -95,16 +95,16 @@ jobs:
         with:
           team: tbd
 
-      - name: gradlew clean build :backend:jib
+      - name: gradlew clean build :sp-spanner:jib
         id: jib
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          ./gradlew clean build :backend:jib --build-cache \
+          ./gradlew clean build :sp-spanner:jib --build-cache \
             -Pimage.registry='${{ steps.login.outputs.registry }}' \
             -Pimage.tag=$(date -u +%Y.%m.%d-%H.%M)-$(git rev-parse --short=12 HEAD) \
             -Djib.console=plain
-          ref="$(cat backend/build/jib-image.name)@$(cat backend/build/jib-image.digest)"
+          ref="$(cat sp-spanner/build/jib-image.name)@$(cat sp-spanner/build/jib-image.digest)"
           echo "ref=$ref" >> "$GITHUB_OUTPUT"
 
       - name: Generer SBOM, attester og signer
@@ -129,7 +129,7 @@ jobs:
   deploy-dev:
     name: Deploy til dev
     needs: bygg-image
-    uses: navikt/sykepenger-github-workflows/.github/workflows/deploy-v2.yml@47784a8baa4d31b365ea698ed331078136b80818 # v1.0.16
+    uses: navikt/sp-github-workflows/.github/workflows/deploy-v2.yml@47784a8baa4d31b365ea698ed331078136b80818 # v1.0.16
     with:
       manifest: .nais/spanner.yaml
       environment: dev-gcp
@@ -141,7 +141,7 @@ jobs:
   deploy-prod:
     name: Deploy til prod
     needs: bygg-image
-    uses: navikt/sykepenger-github-workflows/.github/workflows/deploy-v2.yml@47784a8baa4d31b365ea698ed331078136b80818 # v1.0.16
+    uses: navikt/sp-github-workflows/.github/workflows/deploy-v2.yml@47784a8baa4d31b365ea698ed331078136b80818 # v1.0.16
     with:
       manifest: .nais/spanner.yaml
       environment: prod-gcp

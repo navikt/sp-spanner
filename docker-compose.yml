@@ -26,8 +26,8 @@ services:
     depends_on:
       - mock-oauth2-server
     restart: unless-stopped
-    # Imaget bygges av jib: ./gradlew clean build :backend:jibDockerBuild
-    image: helse-spanner
+    # Imaget bygges av jib: ./gradlew clean build :sp-spanner:jibDockerBuild
+    image: sp-spanner
     ports:
       - "8080:8080"
     environment:

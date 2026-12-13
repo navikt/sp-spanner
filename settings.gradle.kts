@@ -1,7 +1,7 @@
-rootProject.name = "helse-spanner"
+rootProject.name = "sp-spanner-parent"
 include(
-    "backend",
-    "filbackend",
+    "sp-spanner",
+    "spannerish",
 )
 
 // Sett opp repositories basert på om vi kjører i CI eller ikke

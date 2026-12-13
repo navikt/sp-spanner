@@ -10,9 +10,11 @@ Utvikleren søker opp en person med fødselsnummer eller aktør-ID og får se pe
 
 | Modul | Hva den gjør |
 |---|---|
-| [backend](backend) | Appen `spanner`. Serverer frontenden og henter data fra Spleis og Sparsom. Kjører i dev og prod. |
+| [sp-spanner](sp-spanner) | Appen `spanner`. Serverer frontenden og henter data fra Spleis og Sparsom. Kjører i dev og prod. |
 | [frontend](frontend/README.md) | Brukergrensesnittet. |
-| [filbackend](filbackend/README.md) | Appen `spannerish`. Viser personer og hendelser fra JSON-filer i stedet for fra Spleis. Kjører i dev. |
+| [spannerish](spannerish/README.md) | Appen `spannerish`. Viser personer og hendelser fra JSON-filer i stedet for fra Spleis. Kjører i dev. |
+
+Imagene heter `sp-spanner` og `sp-spanner-spannerish` etter repoet. Nais-applikasjonene heter av historiske grunner `spanner` og `spannerish`, og ikke `sp-spanner` og `sp-spanner-spannerish`.
 
 ## Integrasjoner
 
@@ -29,18 +31,18 @@ Det er mulig å teste lokalt med OAuth, audit-logging og ekte kall til backend.
 
 - docker, docker compose
 
-1. `./gradlew build :backend:jibDockerBuild` (bygger imaget `helse-spanner` med jib)
+1. `./gradlew build :sp-spanner:jibDockerBuild` (bygger imaget `sp-spanner` med jib)
 2. `docker compose up`, legg på `-d` hvis du vil at den skal kjøre detached (altså i bakgrunnen)
 3. Stoppes ved å kjøre `docker compose down` i samme mappe man kjørte `up` fra
 
 Da når du spanner på http://localhost:8080.
 
 Hvis du har gjort endringer i backend-koden må du selv sørge for bygging av nytt image med
-`./gradlew :backend:jibDockerBuild`.
+`./gradlew :sp-spanner:jibDockerBuild`.
 
-Hele runden: `./gradlew build :backend:jibDockerBuild && docker compose up -d`
+Hele runden: `./gradlew build :sp-spanner:jibDockerBuild && docker compose up -d`
 
-![Eventuelt sånn](https://github.com/navikt/helse-spanner/blob/main/docs/spanner-instruksjoner.png?raw=true)
+![Eventuelt sånn](https://github.com/navikt/sp-spanner/blob/main/docs/spanner-instruksjoner.png?raw=true)
 
 ## Henvendelser
 
