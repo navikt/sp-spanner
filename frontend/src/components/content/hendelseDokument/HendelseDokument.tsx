@@ -44,11 +44,11 @@ export type FetchHendelseProps = {
 const HendelseJson = (props: FetchHendelseProps) => {
     const backend = useBackend()
     const theme = useAtomValue(themeAtom)
+    const { isLoading, isError, data, error } = useQuery<MeldingDto>({
+        queryKey: ['melding', props.meldingsReferanse],
+        queryFn: () => backend.hendelseForRef(props.meldingsReferanse),
+    })
     try {
-        const { isLoading, isError, data, error } = useQuery<MeldingDto>({
-            queryKey: ['melding', props.meldingsReferanse],
-            queryFn: () => backend.hendelseForRef(props.meldingsReferanse),
-        })
         if (isLoading) {
             return <Spinner />
         }

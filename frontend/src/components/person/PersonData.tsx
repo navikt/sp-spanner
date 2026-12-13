@@ -10,10 +10,13 @@ import {PersonDto} from '../../state/dto'
 
 export const PersonData = () => {
     const {personId} = useParams<string>()
-    if (personId === undefined) return null
     const backend = useBackend()
-    const request = () => backend.personForPersonPseudoId(personId)
-    const {isLoading, isError, data, error} = useQuery<PersonDto>({ queryKey: ['person', personId], queryFn: request })
+    const {isLoading, isError, data, error} = useQuery<PersonDto>({
+        queryKey: ['person', personId],
+        queryFn: () => backend.personForPersonPseudoId(personId!),
+        enabled: personId !== undefined,
+    })
+    if (personId === undefined) return null
     if (isLoading) return <div style={{display: "grid", placeContent: "center"}}><Spinner/></div>
     if (isError) return <Feilmelding feil={error}/>
     if (!data) return null

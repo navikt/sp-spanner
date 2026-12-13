@@ -60,6 +60,7 @@ const VedtaksNode = ({ vedtak, yrkesaktivitetstype, organisasjonsnummer, visBeha
     vedValg: (e: React.MouseEvent, ting: string) => void
 }) => {
     const [fom, tom] = [vedtak.fom, vedtak.tom].map(somNorskDato)
+    const person = usePerson()
     return (
         <div>
             <SelectableTreeNode valgteTing={valgteTing} ting={vedtak.id} indent={1.2} className={styles.LøvNode}
@@ -70,14 +71,14 @@ const VedtaksNode = ({ vedtak, yrkesaktivitetstype, organisasjonsnummer, visBeha
                 </span>
                     <div className={styles.Knapper}>
                         <SporingLenke url={tilstandsmaskinSporingUrl(vedtak.id)}/>
-                        <KopierVedtaksperiodePåminnelseJson person={usePerson()}
+                        <KopierVedtaksperiodePåminnelseJson person={person}
                                                             yrkesaktivitetstype={yrkesaktivitetstype}
                                                             organisasjonsnummer={organisasjonsnummer}
                                                             vedtak={vedtak}
                         />
                         {vedtak.tilstand == "AVSLUTTET_UTEN_UTBETALING" || vedtak.tilstand == "AVVENTER_INNTEKTSMELDING" ?
                             <KopierAnmodningOmForkastingJson
-                                person={usePerson()}
+                                person={person}
                                 organisasjonsnummer={organisasjonsnummer}
                                 vedtak={vedtak}
                                 yrkesaktivitetstype={yrkesaktivitetstype}
