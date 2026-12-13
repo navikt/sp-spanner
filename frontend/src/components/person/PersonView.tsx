@@ -35,13 +35,13 @@ export const PersonView = () => {
 
     return (
         <>
-            <Box background={'accent-moderate'} paddingBlock="space-16" paddingInline="space-32">
+            <Box background="accent-moderate" paddingBlock="space-16" paddingInline="space-32">
                 <Page.Block>
                     <PersonHeader toggleValgtTing={toggleValgtTing} />
                     <Tidslinjer valgteTing={valgteTing} toggleValgtTing={toggleValgtTing} />
                 </Page.Block>
             </Box>
-            <Box background={'neutral-moderate'} paddingBlock="space-16" paddingInline="space-32" as="main">
+            <Box background="neutral-moderate" paddingBlock="space-16" paddingInline="space-32" as="main">
                 <Page.Block>
                     <HGrid gap="space-24" columns="300px auto">
                         <PersonTree valgteTing={valgteTing} toggleValgtTing={toggleValgtTing} />

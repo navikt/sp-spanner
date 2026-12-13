@@ -54,10 +54,10 @@ export const Hendelser = ({ hendelser }: { hendelser: Hendelsekontekst[] }) => {
                     Snu på listen
                 </Switch>
                 <TextField
-                    id={'hendelseprefix_input'}
-                    size={'small'}
+                    id="hendelseprefix_input"
+                    size="small"
                     onInput={(e) => oppdaterPrefix(e)}
-                    label={'prefix (optional)'}
+                    label="prefix (optional)"
                 ></TextField>
             </HStack>
             {sorterteHendelser.map((it) => {

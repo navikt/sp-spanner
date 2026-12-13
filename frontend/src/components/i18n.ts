@@ -5,7 +5,7 @@ function parseDate(dato: string, dateFormat: string) {
     try {
         const date = parseISO(dato);
         return format(date, dateFormat);
-    } catch (e) {
+    } catch {
         return '[ugyldig dato]';
     }
 }

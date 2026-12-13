@@ -39,7 +39,7 @@ export const Vedtaksperioder = ({
     visBehandlinger,
     toggleValgtTing,
 }: VedtaksperioderProps) => {
-    let vedtaksperioder: [JSX.Element, Date][] = arbeidsgiver.vedtaksperioder.map((vedtak) => [
+    const vedtaksperioder: [JSX.Element, Date][] = arbeidsgiver.vedtaksperioder.map((vedtak) => [
         <VedtaksNode
             key={vedtak.id}
             vedtak={vedtak}
@@ -63,7 +63,7 @@ export const Vedtaksperioder = ({
             parseISO(forkastelse.vedtaksperiode.fom),
         ]);
     }
-    const sorterteVedtak = [...vedtaksperioder, ...forkastedeVedtaksperioder].sort(([_, a], [ignore, b]) =>
+    const sorterteVedtak = [...vedtaksperioder, ...forkastedeVedtaksperioder].sort(([_, a], [_ignore, b]) =>
         compareAsc(a, b),
     );
     return <>{sorterteVedtak.map(([vedtak]) => vedtak)}</>;
@@ -81,7 +81,7 @@ const VedtaksNode = ({
     vedtak: VedtakDto;
     yrkesaktivitetstype: string;
     organisasjonsnummer: string;
-    visBehandlinger: Boolean;
+    visBehandlinger: boolean;
     valgteTing: string[];
     vedValg: (e: React.MouseEvent, ting: string) => void;
 }) => {
@@ -215,7 +215,7 @@ const Endringsnode = ({
     vedValg,
 }: {
     endring: EndringDto;
-    visKilder: Boolean;
+    visKilder: boolean;
     valgteTing: string[];
     vedValg: (e: React.MouseEvent, ting: string) => void;
 }) => {
@@ -244,14 +244,14 @@ const Endringsnode = ({
 
 function sykdomstidslinjeShortString(tidslinje: SykdomstidslinjeDto): string {
     if (tidslinje.dager.length == 0) return 'Tom tidslinje';
-    var sykdomstidslinje = '';
-    var sykomstidslinjeKanIkkeTolkes = false;
+    let sykdomstidslinje = '';
+    let sykomstidslinjeKanIkkeTolkes = false;
     const ukjenteDager = hullITidslinje(tidslinje);
     const alleDager = [...tidslinje.dager, ...ukjenteDager].sort(sortKronologisk);
     alleDager.forEach((dag: DagDto) => {
         const antallDager: number = dagerMellom(dag.fom, dag.tom, dag.dato);
         for (let i = 0; i <= antallDager; i++) {
-            var shortChar: string | null = toShortChar(dag.type);
+            let shortChar: string | null = toShortChar(dag.type);
             if (shortChar == null) {
                 console.log('har ikke fungerende mapping for sykdosmtidslinjedag ', dag.type);
                 sykomstidslinjeKanIkkeTolkes = true;
@@ -266,14 +266,14 @@ function sykdomstidslinjeShortString(tidslinje: SykdomstidslinjeDto): string {
 
 function hullITidslinje(tidslinje: SykdomstidslinjeDto): DagDto[] {
     if (tidslinje.dager.length == 0) return [];
-    let ukjentDager: DagDto[] = [];
-    var forrigeTom = (tidslinje.dager[0].tom || tidslinje.dager[0].dato)!!;
+    const ukjentDager: DagDto[] = [];
+    let forrigeTom = (tidslinje.dager[0].tom || tidslinje.dager[0].dato)!;
     tidslinje.dager.forEach((dag: DagDto) => {
-        const nåværendeFom = (dag.fom || dag.dato)!!;
+        const nåværendeFom = (dag.fom || dag.dato)!;
         const antallDagerMellom = dagerMellom(forrigeTom, nåværendeFom, null);
         if (antallDagerMellom > 1) {
             // hull i tidslinja
-            let nyeDager: DagDto = {
+            const nyeDager: DagDto = {
                 type: 'UKJENTDAG',
                 fom: format(addDays(parseISO(forrigeTom!), 1), 'yyyy-MM-dd'),
                 tom: format(addDays(parseISO(forrigeTom!), antallDagerMellom - 1), 'yyyy-MM-dd'),
@@ -281,7 +281,7 @@ function hullITidslinje(tidslinje: SykdomstidslinjeDto): DagDto[] {
             };
             ukjentDager.push(nyeDager);
         }
-        forrigeTom = (dag.tom || dag.dato)!!;
+        forrigeTom = (dag.tom || dag.dato)!;
     });
     return ukjentDager;
 }
@@ -296,19 +296,19 @@ function medEmoji(tidslinje: string): string {
 
 function erSøndag(dag: DagDto, i: number): boolean {
     if (dag.dato !== null) return parseISO(dag.dato).getDay() == 0;
-    return addDays(parseISO(dag.fom!!), i).getDay() == 0;
+    return addDays(parseISO(dag.fom!), i).getDay() == 0;
 }
 
 function addDays(date: Date, days: number) {
-    var result = new Date(date);
+    const result = new Date(date);
     result.setDate(result.getDate() + days);
     return result;
 }
 
 function dagerMellom(fom: string | null, tom: string | null, dagen: string | null): number {
     if (dagen !== null) return 0; // enkeltdag
-    const fomDate = parseISO(fom!!);
-    const tomDate = parseISO(tom!!);
+    const fomDate = parseISO(fom!);
+    const tomDate = parseISO(tom!);
     /**
      * Take the difference between the dates and divide by milliseconds per day.
      * Round to nearest whole number to deal with DST.
@@ -366,8 +366,8 @@ function toShortChar(dagtype: string): string | null {
 }
 
 const sortKronologisk = (a: DagDto, b: DagDto) => {
-    const aDag = (a.fom || a.dato)!!;
-    const bDag = (b.fom || b.dato)!!;
+    const aDag = (a.fom || a.dato)!;
+    const bDag = (b.fom || b.dato)!;
     if (parseISO(aDag) > parseISO(bDag)) return 1;
     else return -1;
 };

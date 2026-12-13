@@ -1,26 +1,26 @@
 import { MeldingDto, PersonDto, PersonPseudoIdDto } from '../state/dto';
 import { Backend } from './backend';
 
-export let testBackend = (
+export const testBackend = (
     testPersoner: PersonDto[] = [],
     errorPersoner: Record<string, Error> = {},
     testMeldinger: MeldingDto[] = [],
 ): Backend => {
-    let aktorPersoner: Record<string, PersonDto> = testPersoner.reduce((old, person) => {
+    const aktorPersoner: Record<string, PersonDto> = testPersoner.reduce((old, person) => {
         return {
             ...old,
             [person.aktørId]: person,
         };
     }, {});
 
-    let fnrPersoner: Record<string, PersonDto> = testPersoner.reduce((old, person) => {
+    const fnrPersoner: Record<string, PersonDto> = testPersoner.reduce((old, person) => {
         return {
             ...old,
             [person.fødselsnummer]: person,
         };
     }, {});
 
-    let meldinger: Record<string, MeldingDto> = testMeldinger.reduce((old, melding) => {
+    const meldinger: Record<string, MeldingDto> = testMeldinger.reduce((old, melding) => {
         return {
             ...old,
             [melding.id]: melding,
@@ -29,7 +29,7 @@ export let testBackend = (
 
     return {
         hendelseForRef(meldingsreferanse: string): Promise<MeldingDto> {
-            let melding = meldinger[meldingsreferanse];
+            const melding = meldinger[meldingsreferanse];
             if (!melding) {
                 throw Error(`No test fixture with ${meldingsreferanse}`);
             }
@@ -44,11 +44,11 @@ export let testBackend = (
         },
 
         personForPersonPseudoId(personPseudoId: string): Promise<PersonDto> {
-            let person = aktorPersoner[personPseudoId];
+            const person = aktorPersoner[personPseudoId];
             if (person) return Promise.resolve(person);
-            let fnrperson = fnrPersoner[personPseudoId];
+            const fnrperson = fnrPersoner[personPseudoId];
             if (fnrperson) return Promise.resolve(fnrperson);
-            let testError = errorPersoner[personPseudoId];
+            const testError = errorPersoner[personPseudoId];
             if (!testError) {
                 throw Error(`No test fixture with ${personPseudoId}`);
             }

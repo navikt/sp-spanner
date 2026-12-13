@@ -10,8 +10,8 @@ const person1 = '0c48a7da-dab6-4a6c-b116-b24eec896933';
 const person2 = 'ac427542-11e0-4f84-bb7e-1343b6103fa5';
 const personLokal = 'fde700bb-997c-43e2-a7d7-ec60647421c2';
 
-export let hardCodedBackend: Backend = {
-    personPseudoIdForFnr(fnr: string): Promise<PersonPseudoIdDto> {
+export const hardCodedBackend: Backend = {
+    personPseudoIdForFnr(_fnr: string): Promise<PersonPseudoIdDto> {
         return Promise.resolve({ id: person1 });
     },
     personPseudoIdForAktørId(aktorid: string): Promise<PersonPseudoIdDto> {

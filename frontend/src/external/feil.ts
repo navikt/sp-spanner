@@ -45,7 +45,7 @@ const fraResponse = async (response: Response): Promise<backendFeil> => {
     let feilDto: FeilDto | undefined;
     try {
         feilDto = await response.json();
-    } catch (e) {
+    } catch {
         console.log('Fikk svar fra server uten feilDto');
     }
 

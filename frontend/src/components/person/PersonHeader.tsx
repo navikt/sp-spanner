@@ -15,7 +15,7 @@ export const PersonHeader = ({ toggleValgtTing }: { toggleValgtTing: (e: boolean
             <dl className={styles.Ingress}>
                 <dt>fnr</dt>
                 <dd>
-                    <p data-testid={'person-header-fnr'}>{person.fødselsnummer}</p>
+                    <p data-testid="person-header-fnr">{person.fødselsnummer}</p>
                 </dd>
                 <dt>aktørid</dt>
                 <dd>

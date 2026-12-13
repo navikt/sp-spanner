@@ -32,6 +32,6 @@ export const TestApp = (props: TestAppProps) => (
 );
 
 export const testApp = (testPersoner: PersonDto[] = [], errorPersoner: Record<string, Error> = {}) => {
-    let backend = testBackend(testPersoner, errorPersoner);
+    const backend = testBackend(testPersoner, errorPersoner);
     return testingLibrary.render(<TestApp backend={backend} />);
 };

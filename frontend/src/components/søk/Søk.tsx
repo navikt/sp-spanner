@@ -9,7 +9,7 @@ export const Søk = () => {
     const navigate = useNavigate();
     const location = useLocation();
     const [søketekst, setSøketekst] = useState('');
-    const [isLoading, setIsLoading] = useState(false);
+    const [, setIsLoading] = useState(false);
     const [feilmelding, setFeilmelding] = useState('');
     const inputRef = useRef<HTMLInputElement>(null);
 

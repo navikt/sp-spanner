@@ -17,7 +17,7 @@ vi.mock('react-router-dom', () => ({
     MemoryRouter: ({ children }: any) => children,
     Route: ({ children }: any) => children,
     Routes: ({ children }: any) => children,
-    Link: ({ children, to }: any) => children,
+    Link: ({ children }: any) => children,
     Navigate: () => null,
     Outlet: () => null,
 }));

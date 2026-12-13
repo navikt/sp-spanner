@@ -73,14 +73,14 @@ export const Hendelse = ({ kontekst }: { kontekst: Hendelsekontekst }) => {
                 </div>
                 <button
                     className={classNames(styles.KopierMeldingsreferanse)}
-                    aria-label={'Kopier melding-id'}
+                    aria-label="Kopier melding-id"
                     onClick={copyMeldingRefId}
                 >
                     <FilesIcon className={classNames(styles.Fil)} />
                 </button>
                 <button
                     className={classNames(styles.KopierMeldingsreferanse)}
-                    aria-label={'Åpne hendelsedokument'}
+                    aria-label="Åpne hendelsedokument"
                     onClick={åpneHendelse}
                 >
                     <FileJsonIcon className={classNames(styles.Json)} />

@@ -216,7 +216,7 @@ export const Tidslinjer = ({
         <div className="min-w-[800px]" ref={tidslinjeWrapperRef}>
             <Timeline
                 className={styles.tidslinje}
-                direction={'right'}
+                direction="right"
                 startDate={tidslinjeperiode.startDate}
                 endDate={tidslinjeperiode.endDate}
             >
@@ -241,6 +241,7 @@ export const Tidslinjer = ({
                     );
                     return (
                         <Timeline.Pin
+                            key={skjæringstidspunkt}
                             style={
                                 aktivt
                                     ? { borderStyle: 'dotted' }
@@ -268,6 +269,7 @@ export const Tidslinjer = ({
                     .map((arbeidsgiver) => {
                         return (
                             <Timeline.Row
+                                key={arbeidsgiver.organisasjonsnummer}
                                 label={arbeidsgiver.organisasjonsnummer}
                                 icon={<BriefcaseIcon aria-hidden />}
                                 className={styles.tidslijerad}
@@ -418,25 +420,29 @@ export const Tidslinjer = ({
                 >
                     {person.infotrygdhistorikk.length > 0
                         ? [
-                              ...person.infotrygdhistorikk[infotrygdhistorikkElementIndex].ferieperioder.map((it) => {
-                                  return (
-                                      <Timeline.Period
-                                          start={new Date(it.fom)}
-                                          end={new Date(it.tom)}
-                                          status="neutral"
-                                          icon={<ParasolBeachIcon aria-hidden />}
-                                      >
-                                          <div>
-                                              {it.fom} - {it.tom}
-                                          </div>
-                                      </Timeline.Period>
-                                  );
-                              }),
+                              ...person.infotrygdhistorikk[infotrygdhistorikkElementIndex].ferieperioder.map(
+                                  (it, i) => {
+                                      return (
+                                          <Timeline.Period
+                                              key={`ferie-${i}`}
+                                              start={new Date(it.fom)}
+                                              end={new Date(it.tom)}
+                                              status="neutral"
+                                              icon={<ParasolBeachIcon aria-hidden />}
+                                          >
+                                              <div>
+                                                  {it.fom} - {it.tom}
+                                              </div>
+                                          </Timeline.Period>
+                                      );
+                                  },
+                              ),
                               ...person.infotrygdhistorikk[
                                   infotrygdhistorikkElementIndex
-                              ].personutbetalingsperioder.map((it) => {
+                              ].personutbetalingsperioder.map((it, i) => {
                                   return (
                                       <Timeline.Period
+                                          key={`person-${i}`}
                                           start={new Date(it.fom)}
                                           end={new Date(it.tom)}
                                           status="success"
@@ -450,9 +456,10 @@ export const Tidslinjer = ({
                               }),
                               ...person.infotrygdhistorikk[
                                   infotrygdhistorikkElementIndex
-                              ].arbeidsgiverutbetalingsperioder.map((it) => {
+                              ].arbeidsgiverutbetalingsperioder.map((it, i) => {
                                   return (
                                       <Timeline.Period
+                                          key={`arbeidsgiver-${i}`}
                                           start={new Date(it.fom)}
                                           end={new Date(it.tom)}
                                           status="success"
@@ -518,8 +525,8 @@ export const Tidslinjer = ({
                             setSkalViseInfotrygdUtvalg(false);
                         }}
                     >
-                        {person.infotrygdhistorikk.map((a, i) => (
-                            <option value={i} selected={i == infotrygdhistorikkElementIndex}>
+                        {person.infotrygdhistorikk.map((_, i) => (
+                            <option key={i} value={i} selected={i == infotrygdhistorikkElementIndex}>
                                 index {i}
                             </option>
                         ))}
@@ -544,7 +551,7 @@ function previousDay(tempFom: Date) {
 function getArbeidsgiverperiodeTimeLine(vedtak: VedtakDto): { fom: Date; tom: Date; type: string }[] {
     let vedtaksperiodeFom = new Date(vedtak.fom);
 
-    let vedtaksperiodeTom = new Date(vedtak.tom);
+    const vedtaksperiodeTom = new Date(vedtak.tom);
 
     const listeOverDager: { fom: Date; tom: Date; type: string }[] = [];
     vedtak.gjeldende.dagerUtenNavAnsvar.dager.map((arbeidsgiverperiode) => {

@@ -39,7 +39,7 @@ function grupperUtbetalinger(arbeidsgiver: ArbeidsgiverDto) {
 
 export const Utbetalinger = ({ arbeidsgiver, valgteTing, toggleValgtTing }: UtbetalingerProps) => {
     const grupperteUtbetalinger = grupperUtbetalinger(arbeidsgiver);
-    let utbetalinger = grupperteUtbetalinger.map((gruppe) => {
+    const utbetalinger = grupperteUtbetalinger.map((gruppe) => {
         return (
             <GruppertUtbetaling
                 key={gruppe.korrelasjonsId}

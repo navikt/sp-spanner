@@ -16,8 +16,8 @@ export type Kontekst = {
     id: number;
     erHendelsekontekst: boolean;
     opprettet: Date;
-    harError: Boolean;
-    harWarning: Boolean;
+    harError: boolean;
+    harWarning: boolean;
 };
 
 export type Hendelsekontekst = {
@@ -27,6 +27,6 @@ export type Hendelsekontekst = {
     id: number;
     erHendelsekontekst: boolean;
     opprettet: Date;
-    harError: Boolean;
-    harWarning: Boolean;
+    harError: boolean;
+    harWarning: boolean;
 };

@@ -16,7 +16,7 @@ import { Spinner } from '../../Spinner';
 
 import styles from './HendelseDokument.module.css';
 
-export const HendelseDokument = React.memo<{ kontekst: KontekstDto }>(({ kontekst }) => {
+export const HendelseDokument = React.memo<{ kontekst: KontekstDto }>(function HendelseDokument({ kontekst }) {
     const setÅpneHendelser = useSetAtom(åpneHendelseDokumentState);
     const fjernFraÅpneHendelser = () =>
         setÅpneHendelser((prev: KontekstDto[]) => prev.filter((hendelse) => hendelse !== kontekst));
@@ -30,10 +30,10 @@ export const HendelseDokument = React.memo<{ kontekst: KontekstDto }>(({ konteks
             Meldingsreferanse: {kontekst.kontekstMap.meldingsreferanseId}
             <button
                 className={classNames(styles.LukkHendelseButton)}
-                aria-label={'Lukk hendelse dokument'}
+                aria-label="Lukk hendelse dokument"
                 onClick={fjernFraÅpneHendelser}
             >
-                <XMarkIcon color={'black'} />
+                <XMarkIcon color="black" />
             </button>
             <br />
             <br />

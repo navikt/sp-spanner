@@ -17,7 +17,7 @@ import { ContentCategory } from '../ContentCategory';
 import { Hendelser } from './Hendelser';
 
 const Person = (aktivitetslogg: AktivitetsloggV2) => {
-    return ({ person }: { person: PersonDto }) => {
+    return function Person(_props: { person: PersonDto }) {
         const hendelser = hendelserAssosiertMedKontekst(aktivitetslogg, () => true);
         return <Hendelser hendelser={hendelser} />;
     };
@@ -27,7 +27,7 @@ const Arbeidsgiver = (aktivitetslogg: AktivitetsloggV2) => {
     return ({ arbeidsgiver }: { arbeidsgiver: ArbeidsgiverDto }) => {
         const hendelser = hendelserAssosiertMedKontekst(
             aktivitetslogg,
-            (kontekstType, kontekst) =>
+            (_kontekstType, kontekst) =>
                 (!!kontekst.organisasjonsnummer && kontekst.organisasjonsnummer === arbeidsgiver.organisasjonsnummer) ??
                 false,
         );
@@ -40,7 +40,7 @@ const Vedtaksperiode = (aktivitetslogg: AktivitetsloggV2) => {
     return ({ vedtaksperiode }: { vedtaksperiode: VedtakDto }) => {
         const hendelser = hendelserAssosiertMedKontekst(
             aktivitetslogg,
-            (kontekstType, kontekst) =>
+            (_kontekstType, kontekst) =>
                 (!!kontekst.vedtaksperiodeId && kontekst.vedtaksperiodeId === vedtaksperiode.id) ?? false,
         );
 
@@ -53,7 +53,7 @@ const ForkastetVedtaksperiode = (aktivitetslogg: AktivitetsloggV2) => {
     return ({ vedtaksperiode }: { vedtaksperiode: FokastetVedtaksperiodeDto }) => {
         const hendelser = hendelserAssosiertMedKontekst(
             aktivitetslogg,
-            (kontekstType, kontekst) =>
+            (_kontekstType, kontekst) =>
                 (!!kontekst.vedtaksperiodeId && kontekst.vedtaksperiodeId === vedtaksperiode.id) ?? false,
         );
 
@@ -63,10 +63,10 @@ const ForkastetVedtaksperiode = (aktivitetslogg: AktivitetsloggV2) => {
 ForkastetVedtaksperiode.displayName = 'HendelseView.ForkastetVedtaksperiode';
 
 const Utbetaling = (aktivitetslogg: AktivitetsloggV2) => {
-    return ({ utbetaling }: { utbetaling: UtbetalingDto }) => {
+    return function Utbetaling({ utbetaling }: { utbetaling: UtbetalingDto }) {
         const hendelser = hendelserAssosiertMedKontekst(
             aktivitetslogg,
-            (kontekstType, kontekst) => (!!kontekst.utbetalingId && kontekst.utbetalingId === utbetaling.id) ?? false,
+            (_kontekstType, kontekst) => (!!kontekst.utbetalingId && kontekst.utbetalingId === utbetaling.id) ?? false,
         );
 
         return <Hendelser hendelser={hendelser} />;
@@ -90,8 +90,8 @@ export const HendelseView = ({ person, valgteTing }: { person: PersonDto; valgte
 };
 
 function aktivitetsloggFraPerson(person: PersonDto): AktivitetsloggV2 {
-    let alleAktiviteter = person.aktivitetsloggV2?.aktiviteter ?? [];
-    let hendelsekontekster: { detaljer: KontekstMapV2Dto; kontekstType: string }[] = [];
+    const alleAktiviteter = person.aktivitetsloggV2?.aktiviteter ?? [];
+    const hendelsekontekster: { detaljer: KontekstMapV2Dto; kontekstType: string }[] = [];
     alleAktiviteter
         .flatMap((it) =>
             Object.keys(it.kontekster).map((kontekstType) => {

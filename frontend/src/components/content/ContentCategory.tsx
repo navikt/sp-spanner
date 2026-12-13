@@ -40,7 +40,7 @@ export function ContentCategory({
     Endring = undefined,
     valgteTing,
 }: ContentCategoryProperties) {
-    let tingene = HentVisning(person, valgteTing);
+    const tingene = HentVisning(person, valgteTing);
     return (
         <>
             {Person && tingene.person && (

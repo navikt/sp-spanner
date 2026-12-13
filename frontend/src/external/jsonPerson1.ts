@@ -1,6 +1,6 @@
 import { PersonDto } from '../state/dto';
 
-export let jsonPerson: PersonDto = {
+export const jsonPerson: PersonDto = {
     aktørId: '42',
     fødselsnummer: '12020052345',
     opprettet: '2021-07-23T15:51:22.005045076',

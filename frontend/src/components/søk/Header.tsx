@@ -46,7 +46,7 @@ export const Header = ({ children }: PropsWithChildren) => {
                 }
                 onClick={toggleTheme}
             />
-            <Link to={'/hotkeys'} className={styles.Lenke}>
+            <Link to="/hotkeys" className={styles.Lenke}>
                 Hotkeys
             </Link>
             <InternalHeader.User className={styles.User} name={navn} description={ident} />
