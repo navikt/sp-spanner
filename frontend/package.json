@@ -13,7 +13,10 @@
         "serve": "vite preview",
         "test": "vitest run",
         "test-watch": "vitest watch",
-        "prettier": "prettier --write index.html package.json \"src/**/*.{js,jsx,ts,tsx,css,json,svg}\""
+        "lint": "oxlint --report-unused-disable-directives",
+        "lint:fix": "oxlint --fix",
+        "format": "oxfmt",
+        "format:check": "oxfmt --check"
     },
     "dependencies": {
         "@microlink/react-json-view": "^1.31.53",
@@ -37,7 +40,8 @@
         "@vitejs/plugin-react": "^6.3.1",
         "@vitest/ui": "^5.1.2",
         "fetch-mock": "^12.6.0",
-        "prettier": "^3.10.2",
+        "oxfmt": "^0.81.0",
+        "oxlint": "^1.96.0",
         "typescript": "^7.0.2",
         "vite": "^8.4.1",
         "vitest": "^5.1.2"
