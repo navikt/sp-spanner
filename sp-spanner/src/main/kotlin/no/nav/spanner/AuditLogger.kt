@@ -9,9 +9,7 @@ import io.ktor.server.auth.jwt.*
 import io.ktor.server.request.*
 import io.ktor.server.routing.RoutingContext
 import no.nav.spanner.AuditLogger.Operasjon.*
-import org.slf4j.LoggerFactory
-import java.time.ZonedDateTime
-import java.time.ZonedDateTime.now
+import no.nav.sykepenger.libs.logging.Oppslagslogger
 
 internal class AuditLogger(
     private val brukerIdent: String,
@@ -23,24 +21,14 @@ internal class AuditLogger(
                 Post, Put -> SKRIV
                 else -> UKJENT
             }
-        val message = call.request.path()
         val fnr = call.request.headers[IdType.FNR.header]
         val aktorId = call.request.headers[IdType.AKTORID.header]
-        val melding = lagMelding(operasjon, fnr?.toLong(), aktorId?.toLong(), message, now())
-        logger.info(melding)
-    }
-
-    internal fun lagMelding(
-        operasjon: Operasjon = LES,
-        fnr: Long?,
-        aktorId: Long?,
-        path: String,
-        tidspunkt: ZonedDateTime,
-    ): String {
-        val now = tidspunkt.toInstant().toEpochMilli()
-        val subject = fnr?.toString()?.padStart(11, '0') ?: aktorId
-        val duidStr = subject?.let { " duid=$it" } ?: ""
-        return "CEF:0|Vedtaksløsning for sykepenger|Spanner|1.0|${operasjon.logString}|Sporingslogg|INFO|end=$now$duidStr suid=$brukerIdent request=$path"
+        oppslagslogger.logg(
+            eventClassId = operasjon.logString,
+            suid = brukerIdent,
+            duid = duid(fnr?.toLong(), aktorId?.toLong()),
+            "request" to call.request.path(),
+        )
     }
 
     enum class Operasjon(
@@ -52,7 +40,12 @@ internal class AuditLogger(
     }
 
     companion object {
-        private val logger = LoggerFactory.getLogger("auditLogger")
+        private val oppslagslogger = Oppslagslogger(deviceProduct = "Spanner", name = "Sporingslogg")
+
+        internal fun duid(
+            fnr: Long?,
+            aktorId: Long?,
+        ): String? = fnr?.toString()?.padStart(11, '0') ?: aktorId?.toString()
 
         fun RoutingContext.audit() = call.principal<JWTPrincipal>()?.audit()?.log(call)
 

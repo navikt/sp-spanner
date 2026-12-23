@@ -2,7 +2,6 @@
 jjwt = "0.13.0"
 konfig = "1.6.10.0"
 logback = "1.6.8"
-logback-syslog4j = "1.0.0"
 logstash-logback-encoder = "9.0"
 mock-oauth2-server = "8.1.0"
 mockk = "1.14.13"
@@ -30,10 +29,10 @@ ktor-server-sessions = { module = "io.ktor:ktor-server-sessions" }
 ktor-server-status-pages = { module = "io.ktor:ktor-server-status-pages" }
 ktor-server-test-host = { module = "io.ktor:ktor-server-test-host" }
 logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
-logback-syslog4j = { module = "com.papertrailapp:logback-syslog4j", version.ref = "logback-syslog4j" }
 logstash-logback-encoder = { module = "net.logstash.logback:logstash-logback-encoder", version.ref = "logstash-logback-encoder" }
 mock-oauth2-server = { module = "no.nav.security:mock-oauth2-server", version.ref = "mock-oauth2-server" }
 mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
+sp-libs-logging = "no.nav.sykepenger.libs:sp-libs-logging:20261223.1418"
 tbd-libs-azure-token-client-default = { module = "com.github.navikt.tbd-libs:azure-token-client-default", version.ref = "tbd-libs" }
 tbd-libs-speed-client = { module = "com.github.navikt.tbd-libs:speed-client", version.ref = "tbd-libs" }
 tbd-libs-person-pseudo-id = { module = "com.github.navikt.tbd-libs:person-pseudo-id", version.ref = "tbd-libs" }
