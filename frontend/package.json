@@ -31,7 +31,7 @@
         ]
     },
     "dependencies": {
-        "@microlink/react-json-view": "^1.31.59",
+        "@microlink/react-json-view": "^1.31.60",
         "@navikt/aksel-icons": "^8.24.0",
         "@navikt/ds-css": "^8.24.0",
         "@navikt/ds-react": "^8.24.0",
@@ -41,7 +41,7 @@
         "jotai": "^3.1.0",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
-        "react-router-dom": "^7.18.7"
+        "react-router-dom": "^7.18.8"
     },
     "devDependencies": {
         "@testing-library/dom": "^10.4.2",
